@@ -17,7 +17,7 @@ projects.forEach((p, i) => {
   const card = document.createElement('button');
   card.className = 'project';
   card.dataset.kind = p.reel ? 'motion' : 'campaign';
-  const src = p.reel ? 'assets/reel-still.jpg' : 'assets/orivus-' + p.image + '.jpg';
+  const src = p.reel ? './reel-still.jpg' : './orivus-' + p.image + '.jpg';
   card.innerHTML = '<div class="poster ' + (p.reel ? 'reel-poster' : '') + '"><img loading="lazy" src="' + src + '" alt="">' + (p.reel ? '<span class="play" aria-hidden="true">▶</span>' : '') + '</div><div class="project-caption"><div><small>' + String(i+1).padStart(2,'0') + ' / ' + p.category.toUpperCase() + '</small><h3>' + p.title + '</h3></div><span class="arrow" aria-hidden="true">↗</span></div>';
   card.addEventListener('click', () => {
     lastTrigger = card;
@@ -28,7 +28,7 @@ projects.forEach((p, i) => {
       video.controls = true;
       video.playsInline = true;
       video.poster = src;
-      video.src = 'assets/motion-reel.mp4';
+      video.src = './motion-reel.mp4';
       visual.append(video);
     } else {
       const img = document.createElement('img');
